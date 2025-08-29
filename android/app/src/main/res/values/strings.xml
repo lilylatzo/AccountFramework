@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">accountframework</string>
+    <string name="title_activity_main">accountframework</string>
+    <string name="package_name">ionic.accountframework</string>
+    <string name="custom_url_scheme">ionic.accountframework</string>
+</resources>
