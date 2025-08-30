@@ -7,7 +7,7 @@ import { AlertController } from '@ionic/angular';
 import { getAuth, onAuthStateChanged, updateEmail, reauthenticateWithCredential, EmailAuthProvider, updatePassword, deleteUser, signOut } from "firebase/auth";
 import { Preferences } from '@capacitor/preferences';
 import { RegistrationService } from 'src/app/services/registration.service';
-import { Firestore, doc, query, collection, where, getDocs, deleteDoc , updateDoc } from '@angular/fire/firestore';
+import { Firestore, doc, deleteDoc , updateDoc } from '@angular/fire/firestore';
 
 @Component({
   selector: 'app-tab3',
@@ -120,7 +120,7 @@ export class Tab3Page implements OnInit {
       buttons: [
         { text: 'Cancel', role: 'cancel' },
         {
-          text: 'Send Code',
+          text: 'Submit',
           handler: async (data) => {
             const { newEmail } = data;
 
@@ -136,72 +136,14 @@ export class Tab3Page implements OnInit {
             }
 
             try {
-              this.registrationService.setEmail(newEmail);
-              await this.registrationService.sendVerificationCode();
-
-              await this.promptEmailCodeVerification(newEmail);
-
-              return true;
-            } catch (error) {
-              this.showErrorAlert('Failed to send code: ' + (error as any)?.message);
-              return false;
-            }
-          }
-        }
-      ]
-    });
-
-    await alert.present();
-  }
-
-  async promptEmailCodeVerification(newEmail: string) {
-    const auth = getAuth();
-    const user = auth.currentUser;
-
-    const alert = await this.alertController.create({
-      header: 'Enter Verification Code',
-      subHeader: `A verification code was sent to ${newEmail}`,
-      inputs: [
-        { name: 'code', type: 'text', placeholder: '6-digit code' },
-        { name: 'password', type: 'password', placeholder: 'Your password' }
-      ],
-      buttons: [
-        { text: 'Cancel', role: 'cancel' },
-        {
-          text: 'Verify',
-          handler: async (data) => {
-            const { code, password } = data;
-
-            if (!code || !password) {
-              this.showErrorAlert('Both code and password are required.');
-              return false; 
-            }
-
-            try {
-              const result = await this.registrationService.verifyEmailCode(newEmail, code);
-              if (!result.success) {
-                this.showErrorAlert(result.message || 'Invalid verification code.');
-                return false;
-              }
-
-              const credential = EmailAuthProvider.credential(user?.email || '', password);
-
-              try {
-                await reauthenticateWithCredential(user!, credential);
-              } catch (reauthError) {
-                this.showErrorAlert('Incorrect password. Please try again.');
-                return true;
-              }
-
-              await updateEmail(user!, newEmail);
-
-              const userRef = doc(this.firestore, 'users', user!.uid);
+              await updateEmail(user, newEmail);
+              const userRef = doc(this.firestore, 'users', user.uid);
               await updateDoc(userRef, { email: newEmail });
 
               this.showSuccessAlert('Email updated successfully.');
               return true;
             } catch (error) {
-              this.showErrorAlert('Failed to verify or update email: ' + (error as any)?.message);
+              this.showErrorAlert('Failed to update email: ' + (error as any)?.message);
               return false;
             }
           }
@@ -221,7 +163,7 @@ export class Tab3Page implements OnInit {
       buttons: [
         { text: 'Cancel', role: 'cancel' },
         {
-          text: 'Send Code',
+          text: 'Submit',
           handler: async (data) => {
             let { newPhone } = data;
 
@@ -231,7 +173,6 @@ export class Tab3Page implements OnInit {
             }
 
             newPhone = newPhone.trim().replace(/\D/g, '');
-
             if (newPhone.length === 10) {
               newPhone = `+1${newPhone}`;
             } else if (newPhone.length === 11 && newPhone.startsWith('1')) {
@@ -241,71 +182,26 @@ export class Tab3Page implements OnInit {
               return false;
             }
 
-            const phoneRegex = /^\+?[0-9]{11}$/; 
-            if (!phoneRegex.test(newPhone)) {
-              this.showErrorAlert('Please enter a valid phone number.');
-              return false;
-            }
-
             try {
               const exists = await this.registrationService.phoneExists(newPhone);
               if (exists) {
                 this.showErrorAlert('This phone number is already registered. Please use a different number.');
                 return false;
               }
-              await this.registrationService.sendPhoneConfirmationCode(newPhone).toPromise();
-              await this.promptPhoneCodeVerification(newPhone);
-              return true;
-            } catch (error) {
-              this.showErrorAlert('Failed to send code: ' + (error as any)?.message);
-              return false;
-            }
-          }
-        }
-      ]
-    });
 
-    await alert.present();
-  }
-
-  async promptPhoneCodeVerification(newPhone: string) {
-    const alert = await this.alertController.create({
-      header: 'Enter Verification Code',
-      subHeader: `A verification code was sent to ${newPhone}`,
-      inputs: [
-        { name: 'code', type: 'text', placeholder: '6-digit code' }
-      ],
-      buttons: [
-        { text: 'Cancel', role: 'cancel' },
-        {
-          text: 'Verify',
-          handler: async (data) => {
-            const { code } = data;
-
-            try {
-              const result = await this.registrationService
-                .verifyPhoneConfirmationCode(newPhone, code)
-                .toPromise();
-
-              if (result.success) {
-                const auth = getAuth();
-                const user = auth.currentUser;
-
-                if (!user) {
-                  this.showErrorAlert('User not logged in.');
-                  return false;
-                }
-
-                const userRef = doc(this.firestore, 'users', user.uid);
-                await updateDoc(userRef, { phone: newPhone });
-                this.showSuccessAlert('Phone number updated.');
-                return true;
-              } else {
-                this.showErrorAlert(result.error || 'Invalid confirmation code.');
+              const auth = getAuth();
+              const user = auth.currentUser;
+              if (!user) {
+                this.showErrorAlert('User not logged in.');
                 return false;
               }
+
+              const userRef = doc(this.firestore, 'users', user.uid);
+              await updateDoc(userRef, { phone: newPhone });
+              this.showSuccessAlert('Phone number updated successfully.');
+              return true;
             } catch (error) {
-              this.showErrorAlert('Failed to verify code: ' + (error as any)?.message);
+              this.showErrorAlert('Failed to update phone number: ' + (error as any)?.message);
               return false;
             }
           }
