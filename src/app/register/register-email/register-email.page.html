@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Enter Email</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Enter Email</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-input 
+          label="Email"
+          labelPlacement="floating"
+          [(ngModel)]="email"
+          type="email"
+          autocomplete="email"
+          required
+          placeholder="you@example.com"
+        ></ion-input>
+      </ion-item>
+    </ion-card-content>
+
+    <ion-card>
+      <ion-card-content>
+        <ion-item lines="none" (click)="consentGiven = !consentGiven" style="cursor: pointer;">
+          <ion-checkbox
+            slot="start"
+            [(ngModel)]="consentGiven"
+            (click)="$event.stopPropagation()"
+            aria-label="Email consent"
+          ></ion-checkbox>
+          <ion-label class="tiny-opt-in ion-text-wrap">
+            I agree to receive emails from APP NAME
+            for order confirmations, updates, and occasional promotions. 
+            I may also receive rare promotional emails from other 
+            restaurants using this app platform if the restaurant opts in.
+          </ion-label>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-button expand="block" (click)="goBack()">
+            <ion-icon slot="start" name="arrow-back"></ion-icon>
+            Back
+          </ion-button>
+        </ion-col>
+        <ion-col size="6">
+          <ion-button
+            expand="block"
+            (click)="confirmEmail()"
+            [disabled]="!email.trim() || !consentGiven"
+          >
+            Next
+            <ion-icon slot="end" name="arrow-forward"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+</ion-content>

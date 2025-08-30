@@ -1,0 +1,64 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Enter Phone Number</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Enter Phone Number</ion-card-title>
+    </ion-card-header>
+    
+    <ion-card-content>
+      <ion-item>
+        <ion-input
+          label="Phone Number"
+          labelPlacement="floating"
+          [(ngModel)]="phone"
+          type="tel"
+          required
+          placeholder="555 555 5555"
+          maxlength="15"
+        ></ion-input>
+      </ion-item>
+    </ion-card-content>
+
+    <ion-card>
+      <ion-card-content>
+        <ion-item lines="none" (click)="consentGiven = !consentGiven">
+          <ion-checkbox
+            slot="start"
+            [(ngModel)]="consentGiven"
+            (click)="$event.stopPropagation()"
+            aria-label="2FA/OTP consent"
+          ></ion-checkbox>
+          <ion-label class="tiny-opt-in ion-text-wrap">
+            I agree to receive SMS messages from APP NAME 
+            for order updates and occasional promotions. 
+            I may also receive rare promotional texts from other 
+            restaurants using this app platform if the restaurant opts in. 
+            Message and data rates may apply.
+          </ion-label>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-button expand="block" (click)="goBack()">
+            <ion-icon slot="start" name="arrow-back"></ion-icon>
+            Back
+          </ion-button>
+        </ion-col>
+        <ion-col size="6">
+          <ion-button expand="block" (click)="confirmPhone()" [disabled]="!phone.trim() || !consentGiven">
+            Next
+            <ion-icon slot="end" name="arrow-forward"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card>
+</ion-content>

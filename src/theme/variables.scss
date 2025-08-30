@@ -1,2 +1,51 @@
-// For information on how to create your own theme, please see:
-// http://ionicframework.com/docs/theming/
+:root {
+    --ion-color-primary:    #5a8dee;  /* Soft ocean blue */
+    --ion-color-secondary:  #f8a59f;  /* Muted coral pink */
+    --ion-color-tertiary:   #f3e9d2;  /* Warm sandy beige */
+    --ion-color-success:    #70c1b3;  /* Gentle seafoam */
+    --ion-color-warning:    #ffbc58;  /* Soft sunset peach */
+    --ion-color-danger:     #de6f6f;  /* Light coral red */
+    --ion-color-dark:       #40577a;  /* Dusky blue */
+    --ion-color-medium:     #748cab;  /* Muted slate blue */
+    --ion-color-light:      #ffffff;  /* Pure white */
+
+    --ion-background-color: #d9e4f5;  /* Light twilight background */
+    --ion-text-color:       #40577a;  /* Dusky blue text */
+
+    /* Translucent surface with a soft white-beige tint */
+    --ion-color-surface:    rgba(255, 255, 255, 0.85);
+
+    --ion-color-text:       #40577a;
+    --ion-color-muted:      #748cab;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root.ios, :root.md {
+    --ion-background-color: #1e2428;  /* Deep charcoal sand */
+    --ion-item-background: #262c31;   /* Smoked grey dune */
+    --ion-background-color-step-50: #252b30;
+    --ion-background-color-step-100: #1e2428;
+    --ion-background-color-step-150: #191f23;
+    --ion-background-color-step-200: #13181c;
+  }
+
+  :root {
+    --ion-color-primary:    #70c1b3;  /* Breezy seafoam */
+    --ion-color-secondary:  #f7a799;  /* Coral shell pink */
+    --ion-color-tertiary:   #dbc6a4;  /* Sandy driftwood */
+    --ion-color-success:    #b1e3d2;  /* Calm minty green */
+    --ion-color-warning:    #f8d49d;  /* Golden tan glow */
+    --ion-color-danger:     #e58c8c;  /* Soft burn coral */
+    --ion-color-dark:       #b0b9c2;  /* Dusty silver */
+    --ion-color-medium:     #8d969d;  /* Muted gray mist */
+    --ion-color-light:      #2f353a;  /* Softest background surface */
+
+    --ion-background-color: #1e2428;  /* Main background */
+    --ion-text-color:       #f1f2f3;  /* Gentle light text */
+
+    --ion-color-surface:    rgba(40, 45, 50, 0.8);  /* Subtle translucent surface for cards */
+
+    --ion-color-text:       #f1f2f3;
+    --ion-color-muted:      #8d969d;
+  }
+}

@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Enter Your Name</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Enter your name</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-input label="Name" labelPlacement="floating" [(ngModel)]="name" type="text" autocomplete="name" required></ion-input>
+      </ion-item>
+
+      <ion-grid>
+        <ion-row justify-content-between>
+          <ion-col size="6">
+            <ion-button expand="block" (click)="goBack()">
+              <ion-icon slot="start" name="arrow-back"></ion-icon>
+              Back
+            </ion-button>
+          </ion-col>
+
+          <ion-col size="6">
+            <ion-button expand="block" (click)="next()">
+              Next
+              <ion-icon slot="end" name="arrow-forward"></ion-icon>
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

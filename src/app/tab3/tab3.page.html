@@ -1,17 +1,44 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+    <ion-title *ngIf="isLoggedIn">Profile Settings</ion-title>
+    <ion-title *ngIf="!isLoggedIn">Your Account</ion-title>
+    <ion-buttons slot="end">
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding profile-content" [fullscreen]="true">
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <ng-container *ngIf="isLoggedIn; else notLoggedIn">
+    <ion-card class="profile-card">
+      <ion-card-header>
+        <ion-card-title>Profile Settings</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-card class="inner-button-card">
+          <ion-card-content>
+            <ion-button expand="block" color="primary" (click)="onChangeName()">Change Name</ion-button>
+            <ion-button expand="block" color="primary" (click)="onChangeEmail()">Change Email</ion-button>
+            <ion-button expand="block" color="primary" (click)="onChangePhone()">Change Phone Number</ion-button>
+            <ion-button expand="block" color="primary" (click)="onChangePassword()">Change Password</ion-button>
+            <ion-button expand="block" color="secondary" (click)="onDeleteAccount()">Delete Account</ion-button>
+            <ion-button expand="block" color="secondary" (click)="onLogout()">Log Out</ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+
+  <ng-template #notLoggedIn>
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Please log in or create an account</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-button expand="block" color="primary" (click)="goToLogin()">Login</ion-button>
+        <ion-button expand="block" color="secondary" (click)="goToRegister()">Register</ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ng-template>
 </ion-content>

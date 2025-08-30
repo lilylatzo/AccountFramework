@@ -1,0 +1,62 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab3"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-card>
+    <img src="assets/icon/logo_transparent.jpg" alt="transparent logo" class="logo-img" />
+
+    <ion-card-header>
+      <ion-card-title>Login to Your Account</ion-card-title>
+    </ion-card-header>
+  
+    <ion-card-content>
+      <ion-grid>
+
+        <ion-item>
+            <ion-input 
+              label="Email" 
+              labelPlacement="floating"
+              [(ngModel)]="gEmail"
+              type="email">
+            </ion-input>
+        </ion-item>
+    
+        <ion-item>
+          <ion-input 
+            label="Password" 
+            labelPlacement="floating"
+            [(ngModel)]="gPassword"
+            type="password" 
+            value="">
+          </ion-input>
+        </ion-item>
+    
+        <ion-button (click)="loginUser()" expand="full">Login</ion-button>
+            
+        <ion-row>
+          <ion-col class="text-link">
+            <a [routerLink]="['/register-name']">Register</a>
+          </ion-col>
+          <ion-col class="text-link">
+            <div id="open-forgetpass">Forget Password?</div>
+              <ion-alert
+                trigger="open-forgetpass"
+                header="Please enter your Email"
+                [buttons]="alertButtons"
+                [inputs]="alertInputs"
+              ></ion-alert>
+            </ion-col>
+        </ion-row>
+    
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
